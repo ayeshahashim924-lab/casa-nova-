@@ -1,0 +1,6 @@
+{
+  "name": "CASA NOVA — Luxury Interior Architecture",
+  "description": "Where Spaces Become Stories. Bespoke residential, hospitality, and commercial interior architecture crafted in champagne gold, marble, and warm timber.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

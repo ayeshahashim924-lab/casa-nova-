@@ -1,0 +1,181 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Playfair Display", Georgia, serif;
+  --font-sans: "Poppins", system-ui, -apple-system, sans-serif;
+
+  --color-midnight: #0D0D0F;
+  --color-ivory: #F8F3EA;
+  --color-gold: #D4AF37;
+  --color-rosegold: #E0B1A0;
+  --color-emerald-deep: #0F3D3E;
+  --color-taupe: #B8A99A;
+}
+
+@layer base {
+  html {
+    background-color: #0D0D0F;
+    color: #F8F3EA;
+    font-family: "Poppins", system-ui, -apple-system, sans-serif;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: "Playfair Display", Georgia, serif;
+    text-wrap: balance;
+  }
+
+  /* Custom Cursor activation on fine pointers only */
+  @media (pointer: fine) {
+    body.custom-cursor-active,
+    body.custom-cursor-active * {
+      cursor: none !important;
+    }
+  }
+}
+
+/* Moving Gold Shimmer Text Gradient */
+@keyframes gold-shimmer {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.text-gold-shimmer {
+  background: linear-gradient(
+    110deg,
+    #B68D2C 0%,
+    #F3DC96 24%,
+    #D4AF37 45%,
+    #E0B1A0 68%,
+    #F8E5A8 85%,
+    #B68D2C 100%
+  );
+  background-size: 240% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: gold-shimmer 7s ease-in-out infinite;
+}
+
+/* Shimmer Divider Line */
+.gold-divider-shimmer {
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(212, 175, 55, 0.25) 20%,
+    rgba(243, 220, 150, 0.9) 50%,
+    rgba(224, 177, 160, 0.35) 80%,
+    transparent 100%
+  );
+  background-size: 200% 100%;
+  animation: gold-shimmer 6s linear infinite;
+}
+
+/* Ken Burns slow cinema zoom */
+@keyframes ken-burns {
+  0% {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+  50% {
+    transform: scale(1.08) translate3d(-1.2%, -0.8%, 0);
+  }
+  100% {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+}
+
+.animate-ken-burns {
+  animation: ken-burns 26s ease-in-out infinite;
+  will-change: transform;
+}
+
+/* Infinite Marquee */
+@keyframes marquee-scroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 34s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+/* Button Shimmer Sweep */
+@keyframes button-sweep {
+  0% {
+    transform: translateX(-140%) skewX(-18deg);
+  }
+  100% {
+    transform: translateX(240%) skewX(-18deg);
+  }
+}
+
+.btn-shimmer {
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-shimmer::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 45%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 250, 232, 0.42),
+    transparent
+  );
+  transform: translateX(-140%) skewX(-18deg);
+  pointer-events: none;
+}
+
+.btn-shimmer:hover::after {
+  animation: button-sweep 0.85s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Floating Input Label Helpers */
+.floating-field input:focus ~ label,
+.floating-field input:not(:placeholder-shown) ~ label,
+.floating-field textarea:focus ~ label,
+.floating-field textarea:not(:placeholder-shown) ~ label,
+.floating-field select:focus ~ label,
+.floating-field select:valid ~ label {
+  transform: translateY(-1.45rem) scale(0.78);
+  color: #D4AF37;
+}
+
+/* Respect prefers-reduced-motion */
+@media (prefers-reduced-motion: reduce) {
+  .text-gold-shimmer,
+  .gold-divider-shimmer,
+  .animate-ken-burns,
+  .animate-marquee {
+    animation: none !important;
+  }
+
+  .btn-shimmer:hover::after {
+    animation: none !important;
+  }
+
+  html {
+    scroll-behavior: auto !important;
+  }
+}
